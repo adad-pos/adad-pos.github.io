@@ -48,8 +48,21 @@
     try { status.focus(); } catch (e) {}
   }
 
-  form.addEventListener("submit", function (e) {
+  document.addEventListener("submit", function (e) {
+    if (!e.target || e.target.id !== "contact-form") return;
+    var form = e.target;
     e.preventDefault();
+    var status = document.getElementById("form-status");
+    var btn = form.querySelector(".send");
+    var btnText = btn ? btn.textContent : "";
+
+    function show(kind, text) {
+      if (!status) return;
+      status.className = "status " + kind;
+      status.textContent = (kind === "ok" ? "\u2713 " : "\u2715 ") + text;
+      status.hidden = false;
+      try { status.focus(); } catch (err) {}
+    }
 
     var el = form.elements;
     var honey = el.website ? el.website.value : "";
@@ -57,32 +70,28 @@
     var email = (el.email && el.email.value || "").trim();
     var message = (el.message && el.message.value || "").trim();
     var checked = form.querySelector('input[name="type"]:checked');
-    var typeLabel = checked ? (LABELS[checked.value] || checked.value) : "رسالة";
+    var typeLabel = checked ? (LABELS[checked.value] || checked.value) : "\u0631\u0633\u0627\u0644\u0629";
 
     if (honey || Date.now() - loadedAt < 3000) {
-      show("ok", "وصلتنا رسالتك، شكراً لك.");
+      show("ok", "\u0648\u0635\u0644\u062a\u0646\u0627 \u0631\u0633\u0627\u0644\u062a\u0643\u060c \u0634\u0643\u0631\u0627\u064b \u0644\u0643.");
       return;
     }
     if (name.length < 2 || message.length < 5) {
-      show("err", "اكتب اسمك والرسالة الأول، وبعدها ابعت.");
+      show("err", "\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0648\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0627\u0644\u0623\u0648\u0644.");
       return;
     }
 
-    if (btn) {
-      btn.setAttribute("aria-busy", "true");
-      btn.textContent = "جاري الإرسال…";
-    }
-    if (status) { status.hidden = true; status.className = "status"; status.textContent = ""; }
+    if (btn) { btn.setAttribute("aria-busy", "true"); btn.textContent = "\u062c\u0627\u0631\u064a \u0627\u0644\u0625\u0631\u0633\u0627\u0644\u2026"; }
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", "Accept": "application/json" },
       body: JSON.stringify({
         access_key: ACCESS_KEY,
-        subject: "عدّاد — " + typeLabel + " من " + name,
-        from_name: "صفحة عدّاد",
+        subject: "\u0639\u062f\u0651\u0627\u062f \u2014 " + typeLabel + " \u0645\u0646 " + name,
+        from_name: "\u0635\u0641\u062d\u0629 \u0639\u062f\u0651\u0627\u062f",
         name: name,
-        email: email || "لا يوجد إيميل",
+        email: email || "\u0644\u0627 \u064a\u0648\u062c\u062f \u0625\u064a\u0645\u064a\u0644",
         replyto: email || "add.egy.1@gmail.com",
         type: typeLabel,
         message: message,
@@ -90,26 +99,21 @@
       })
     })
       .then(function (r) {
-        return r.json().catch(function () { return {}; }).then(function (j) {
-          return { ok: r.ok, j: j };
-        });
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
       })
       .then(function (res) {
         if (res.ok && (res.j.success === true || res.j.success === "true")) {
           form.reset();
-          show("ok", "وصلتنا رسالتك، شكراً لك" + (email ? "، وهنرد عليك على الإيميل." : "."));
+          show("ok", "\u0648\u0635\u0644\u062a\u0646\u0627 \u0631\u0633\u0627\u0644\u062a\u0643\u060c \u0634\u0643\u0631\u0627\u064b \u0644\u0643" + (email ? "\u060c \u0648\u0647\u0646\u0631\u062f \u0639\u0644\u064a\u0643 \u0639\u0644\u0649 \u0627\u0644\u0625\u064a\u0645\u064a\u0644." : "."));
         } else {
-          show("err", "الرسالة ما وصلتش. جرّب تاني بعد شوية.");
+          show("err", "\u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u0645\u0627 \u0648\u0635\u0644\u062a\u0634. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.");
         }
       })
       .catch(function () {
-        show("err", "مش قادرين نبعت الرسالة دلوقتي. اتأكد من الإنترنت وجرّب تاني.");
+        show("err", "\u0645\u0634 \u0642\u0627\u062f\u0631\u064a\u0646 \u0646\u0628\u0639\u062a \u0627\u0644\u0631\u0633\u0627\u0644\u0629 \u062f\u0644\u0648\u0642\u062a\u064a.");
       })
       .then(function () {
-        if (btn) {
-          btn.removeAttribute("aria-busy");
-          btn.textContent = btnText;
-        }
+        if (btn) { btn.removeAttribute("aria-busy"); btn.textContent = btnText; }
       });
-  });
+  }, true);
 })();
