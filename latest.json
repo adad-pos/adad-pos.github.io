@@ -1,11 +1,7 @@
 {
-  "schema_version": 1,
-  "product": "adad-pos",
-  "channel": "stable",
-  "version": "1.6.3",
-  "release_date": "2026-12-18",
-  "notes_ar": "الإصدار الحالي من عدّاد. التنزيل لسه مش مفتوح.",
-  "notes_en": "Current Adad POS build. Download not open yet.",
-  "download_available": false,
-  "download_url": null
+  "version": "1.6.7",
+  "url": "",
+  "sha256": "",
+  "support": "+201554995455",
+  "signature": "64c0e63760d2a078ca3d27f6e7ccea9ad0f38082365b06333cd8d54f0af4707c81c719078ad51b4aeb981f743f109d482555f14a0d5e9e8398af848017d4ee04"
 }
