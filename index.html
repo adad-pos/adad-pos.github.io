@@ -486,7 +486,8 @@
   var msg = document.getElementById('cf-msg');
   var btn = document.getElementById('cf-submit');
   var started = Date.now();
-  var ENDPOINT = 'https://formsubmit.co/ajax/add.egy.1@gmail.com';
+  var ENDPOINT = 'https://api.web3forms.com/submit';
+  var ACCESS_KEY = '0f9b072f-f35d-426e-a6ac-e9106aef31c7';
 
   function show(kind, text) { msg.className = 'form-msg ' + kind; msg.textContent = text; }
 
@@ -518,13 +519,14 @@
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
+        access_key: ACCESS_KEY,
+        subject: 'عدّاد — ' + type + ' من ' + name,
+        from_name: 'صفحة عدّاد',
         name: name,
-        email: email || 'مفيش إيميل',
+        email: email || 'لا يوجد إيميل',
         type: type,
         message: body,
-        _subject: 'عدّاد — ' + type + ' من ' + name,
-        _template: 'table',
-        _captcha: 'false'
+        botcheck: ''
       })
     })
       .then(function (r) {
