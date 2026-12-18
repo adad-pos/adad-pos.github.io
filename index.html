@@ -154,12 +154,40 @@
   footer .wrap{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap}
   footer b{color:#D7E4DC; font-weight:700}
 
+  /* ---------- contact form ---------- */
+  .contact{background:var(--paper); border-block:1px solid var(--line)}
+  .contact-grid{display:grid; grid-template-columns:.9fr 1.1fr; gap:44px; align-items:start}
+  .contact-intro h2{margin-bottom:10px}
+  .contact-intro p{color:var(--ink-soft); margin:0 0 14px}
+  .contact-intro ul{margin:0; padding-inline-start:20px; color:var(--ink-soft); font-size:15.5px}
+  .contact-intro li{margin-bottom:6px}
+  .field{margin-bottom:16px}
+  .field label{display:block; font-weight:600; font-size:15px; margin-bottom:6px}
+  .field .opt{font-weight:400; color:var(--ink-faint); font-size:13.5px}
+  .field input,.field select,.field textarea{
+    width:100%; font-family:inherit; font-size:16px; color:var(--ink);
+    padding:12px 14px; border:1px solid var(--line); border-radius:10px; background:#fff;
+  }
+  .field textarea{min-height:140px; resize:vertical; line-height:1.6}
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none; border-color:var(--green-600); box-shadow:0 0 0 3px rgba(30,104,76,.12)
+  }
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px}
+  .hp{position:absolute; inset-inline-start:-9999px; width:1px; height:1px; overflow:hidden}
+  .form-msg{display:none; margin-top:14px; padding:14px 16px; border-radius:10px; font-size:15px; line-height:1.6}
+  .form-msg.ok{display:block; background:#E9F5EE; border:1px solid #B6DEC6; color:#0F4634}
+  .form-msg.err{display:block; background:#FDECEA; border:1px solid #F2C5BF; color:#8A2A1B}
+  .form-msg.busy{display:block; background:var(--cream); border:1px solid #EADFC4; color:#5B4A1F}
+  .btn-submit{min-width:0; width:100%; font-size:18px; padding:15px 24px}
+  .btn-submit[aria-busy="true"]{filter:saturate(.8); cursor:progress}
+
   /* ---------- responsive ---------- */
   @media (max-width:960px){
     .hero-grid{grid-template-columns:1fr; gap:30px}
     h1{font-size:42px}
     .features,.screen-grid,.req-grid,.steps{grid-template-columns:1fr 1fr}
     .dl-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr; gap:26px}
     .nav{display:none}
   }
   @media (max-width:640px){
@@ -188,6 +216,7 @@
       <a href="#screens">الشاشات</a>
       <a href="#how">طريقة التشغيل</a>
       <a href="#download">التنزيل</a>
+      <a href="#contact">تواصل</a>
     </nav>
     <span class="ver">الإصدار 1.6.3</span>
   </div>
@@ -354,6 +383,60 @@
     </div>
   </section>
 
+  <!-- ================= contact ================= -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-grid">
+        <div class="contact-intro">
+          <p class="kicker">تواصل</p>
+          <h2>عندك شكوى أو اقتراح؟</h2>
+          <p>اكتبلنا اللي حصل أو اللي نفسك تشوفه في البرنامج، ورسالتك بتوصلنا على طول.</p>
+          <ul>
+            <li>شكوى: حاجة مش عاجبتك في البرنامج أو في التعامل.</li>
+            <li>مشكلة: حاجة واقفة أو مش شغالة عندك.</li>
+            <li>اقتراح: ميزة نفسك تكون موجودة.</li>
+          </ul>
+        </div>
+
+        <form id="contact-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="cf-name">الاسم</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="cf-email">الإيميل <span class="opt">(اختياري)</span></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" dir="ltr">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="cf-type">نوع الرسالة</label>
+            <select id="cf-type" name="type" required>
+              <option value="شكوى">شكوى</option>
+              <option value="اقتراح">اقتراح</option>
+              <option value="مشكلة">مشكلة</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="cf-message">الرسالة</label>
+            <textarea id="cf-message" name="message" required></textarea>
+          </div>
+
+          <!-- honeypot: humans never see or fill this -->
+          <div class="hp" aria-hidden="true">
+            <label for="cf-website">Website</label>
+            <input id="cf-website" name="_honey" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <button type="submit" class="btn btn-submit" id="cf-submit">ابعت الرسالة</button>
+          <div class="form-msg" id="cf-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -391,6 +474,78 @@
       if (d.download_url && d.download_available !== false) open(d.download_url, d.version);
     })
     .catch(function () { /* الزرار بيفضل مقفول */ });
+})();
+</script>
+
+<script>
+/* صندوق التواصل: بيبعت على إيميل صاحب البرنامج عبر خدمة form-to-email.
+   البوتات: خانة مخفية + فحص وقت (أقل من ٣ ثواني = مش إنسان). */
+(function () {
+  var form = document.getElementById('contact-form');
+  if (!form) return;
+  var msg = document.getElementById('cf-msg');
+  var btn = document.getElementById('cf-submit');
+  var started = Date.now();
+  var ENDPOINT = 'https://formsubmit.co/ajax/add.egy.1@gmail.com';
+
+  function show(kind, text) { msg.className = 'form-msg ' + kind; msg.textContent = text; }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var el = form.elements;
+    var honey = el['_honey'].value;
+    var elapsed = Date.now() - started;
+    var name = el['name'].value.trim();
+    var email = el['email'].value.trim();
+    var type = el['type'].value;
+    var body = el['message'].value.trim();
+
+    if (honey || elapsed < 3000) {
+      show('ok', 'وصلتنا رسالتك. شكراً إنك كتبت لنا.');
+      form.reset();
+      return;
+    }
+    if (name.length < 2 || body.length < 5) {
+      show('err', 'اكتب اسمك والرسالة الأول، وبعدها ابعت.');
+      return;
+    }
+
+    btn.setAttribute('aria-busy', 'true');
+    btn.textContent = 'بيتبعت…';
+    show('busy', 'بنبعت رسالتك…');
+
+    fetch(ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        name: name,
+        email: email || 'مفيش إيميل',
+        type: type,
+        message: body,
+        _subject: 'عدّاد — ' + type + ' من ' + name,
+        _template: 'table',
+        _captcha: 'false'
+      })
+    })
+      .then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; });
+      })
+      .then(function (res) {
+        if (res.ok && (res.j.success === 'true' || res.j.success === true)) {
+          show('ok', 'وصلتنا رسالتك. شكراً إنك كتبت لنا' + (email ? '، وهنرد عليك على الإيميل.' : '.'));
+          form.reset();
+        } else {
+          show('err', 'الرسالة ماوصلتش. جرّب تاني بعد شوية.');
+        }
+      })
+      .catch(function () {
+        show('err', 'مش قادرين نبعت الرسالة دلوقتي. اتأكد من الإنترنت وجرّب تاني.');
+      })
+      .then(function () {
+        btn.removeAttribute('aria-busy');
+        btn.textContent = 'ابعت الرسالة';
+      });
+  });
 })();
 </script>
 </body>
