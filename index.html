@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>عدّاد — كاشير وحسابات للمحلات الصغيرة</title>
+<meta name="description" content="عدّاد نقطة بيع أوفلاين للمحلات الصغيرة: بيع بالباركود، مخزون، مشتريات وموردين، فاتورة مطبوعة، وتقرير يومي. شغّال على جهاز المحل من غير إنترنت.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#0B3426; --green-800:#124A36; --green-700:#17573F; --green-600:#1E684C;
+    --gold:#E2B250; --gold-dark:#C89A3C; --cream:#F7F1E1;
+    --paper:#FFFFFF; --bg:#EFF1EE; --line:#DCE2DB;
+    --ink:#16211C; --ink-soft:#5B6B62; --ink-faint:#8A968F;
+    --shadow-sm:0 1px 2px rgba(11,52,38,.08);
+    --shadow-md:0 6px 18px rgba(11,52,38,.14);
+    --shadow-lg:0 24px 60px rgba(11,52,38,.22);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%; display:block}
+  a{color:inherit}
+  .wrap{max-width:1120px; margin:0 auto; padding:0 20px}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,52,38,.97); backdrop-filter:blur(6px);
+    border-bottom:1px solid rgba(226,178,80,.25);
+  }
+  .topbar .wrap{display:flex; align-items:center; gap:22px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; text-decoration:none; color:#fff}
+  .brand .mark{
+    width:34px; height:34px; border-radius:9px; background:var(--gold);
+    display:grid; place-items:center; color:var(--green-900); font-weight:800; font-size:18px;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);
+  }
+  .brand b{font-size:20px; font-weight:800; letter-spacing:.2px}
+  .nav{display:flex; gap:20px; margin-inline-start:auto}
+  .nav a{color:#E7EFE9; text-decoration:none; font-size:15px; opacity:.9}
+  .nav a:hover{opacity:1; color:var(--gold)}
+  .ver{
+    font-size:13px; color:var(--green-900); background:var(--gold);
+    padding:3px 10px; border-radius:999px; font-weight:700; white-space:nowrap;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(180deg,var(--green-900) 0%,var(--green-800) 62%,var(--bg) 62%)}
+  .hero .wrap{padding-top:56px; padding-bottom:0}
+  .hero-grid{display:grid; grid-template-columns:1fr 1.15fr; gap:44px; align-items:center}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px; color:var(--gold);
+    font-size:14px; font-weight:600; letter-spacing:.3px; margin-bottom:14px;
+  }
+  .eyebrow::before{content:""; width:26px; height:2px; background:var(--gold); display:block}
+  h1{color:#fff; font-size:56px; line-height:1.15; margin:0 0 14px; font-weight:800; letter-spacing:-.5px}
+  .lede{color:#DCE9E1; font-size:20px; margin:0 0 10px; font-weight:600}
+  .sub{color:#B9CDC2; font-size:16.5px; margin:0 0 28px; max-width:34ch}
+  .cta-row{display:flex; flex-direction:column; align-items:flex-start; gap:10px}
+
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    font-family:inherit; font-size:19px; font-weight:700;
+    padding:16px 34px; border-radius:12px; border:0; cursor:pointer;
+    background:linear-gradient(180deg,var(--gold) 0%,var(--gold-dark) 100%);
+    color:#231a05; box-shadow:0 8px 20px rgba(226,178,80,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+    min-width:280px;
+  }
+  .btn:hover{transform:translateY(-1px); box-shadow:0 12px 26px rgba(226,178,80,.34)}
+  .btn:active{transform:translateY(0)}
+  .btn[aria-disabled="true"]{
+    cursor:not-allowed; filter:saturate(.62) brightness(.96);
+    box-shadow:0 6px 16px rgba(11,52,38,.18), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn[aria-disabled="true"]:hover{transform:none; box-shadow:0 6px 16px rgba(11,52,38,.18)}
+  .btn:focus-visible{outline:3px solid #fff; outline-offset:3px}
+  .hero-shot{
+    margin-bottom:-70px; border-radius:16px; overflow:hidden;
+    box-shadow:var(--shadow-lg); border:1px solid rgba(255,255,255,.18);
+    background:var(--paper);
+  }
+  .hero-shot img{width:100%}
+
+  /* ---------- sections ---------- */
+  section{padding:86px 0}
+  .sec-head{max-width:62ch; margin-bottom:38px}
+  .kicker{color:var(--gold-dark); font-weight:700; font-size:14px; letter-spacing:.4px; margin:0 0 8px}
+  h2{font-size:34px; line-height:1.3; margin:0 0 10px; font-weight:800; letter-spacing:-.3px}
+  .sec-head p{margin:0; color:var(--ink-soft); font-size:17px}
+
+  .features{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
+  .card{
+    background:var(--paper); border:1px solid var(--line); border-radius:var(--radius);
+    padding:26px 24px; box-shadow:var(--shadow-sm);
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .card:hover{transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:#CBD8CF}
+  .card .ico{
+    width:44px; height:44px; border-radius:11px; display:grid; place-items:center;
+    background:var(--cream); border:1px solid #EADFC4; color:var(--green-700); margin-bottom:14px;
+  }
+  .card h3{margin:0 0 6px; font-size:19px; font-weight:700}
+  .card p{margin:0; color:var(--ink-soft); font-size:15.5px; line-height:1.7}
+
+  .screens{background:var(--cream); border-block:1px solid #E7DEC8}
+  .screen-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; align-items:start}
+  figure{margin:0}
+  figure .frame{
+    border-radius:12px; overflow:hidden; background:#fff;
+    border:1px solid #E2D9C3; box-shadow:var(--shadow-md);
+  }
+  figcaption{margin-top:12px; font-size:14.5px; color:var(--ink-soft); line-height:1.6}
+  figcaption b{display:block; color:var(--ink); font-size:15.5px; margin-bottom:2px}
+
+  .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; counter-reset:s}
+  .step{position:relative; padding-top:8px}
+  .step .num{
+    width:38px; height:38px; border-radius:50%; display:grid; place-items:center;
+    background:var(--green-700); color:#fff; font-weight:800; font-size:16px; margin-bottom:12px;
+  }
+  .step h3{margin:0 0 4px; font-size:17.5px}
+  .step p{margin:0; color:var(--ink-soft); font-size:15px}
+
+  .req{background:var(--paper); border-block:1px solid var(--line)}
+  .req-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px}
+  .req-item{display:flex; gap:14px; align-items:flex-start}
+  .req-item .dot{width:9px; height:9px; border-radius:50%; background:var(--gold); margin-top:11px; flex:0 0 auto}
+  .req-item h3{margin:0 0 2px; font-size:16.5px}
+  .req-item p{margin:0; color:var(--ink-soft); font-size:15px}
+
+  .download{background:var(--green-900); color:#fff}
+  .dl-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:40px; align-items:center}
+  .download h2{color:#fff}
+  .download p{color:#C3D6CB; margin:0 0 6px}
+  .dl-meta{color:#9FB8AA; font-size:14.5px; margin-top:18px}
+  .dl-meta span{display:inline-block; margin-inline-end:16px}
+  .dl-panel{
+    background:rgba(255,255,255,.06); border:1px solid rgba(226,178,80,.28);
+    border-radius:16px; padding:28px; text-align:center;
+  }
+  .dl-panel .state{color:var(--gold); font-weight:700; font-size:14px; margin-bottom:14px; letter-spacing:.3px}
+
+  footer{background:#08271D; color:#8FA79A; padding:34px 0; font-size:14px}
+  footer .wrap{display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap}
+  footer b{color:#D7E4DC; font-weight:700}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:960px){
+    .hero-grid{grid-template-columns:1fr; gap:30px}
+    .hero-shot{margin-bottom:-40px}
+    h1{font-size:42px}
+    .features,.screen-grid,.req-grid,.steps{grid-template-columns:1fr 1fr}
+    .dl-grid{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+  @media (max-width:640px){
+    body{font-size:16px}
+    .hero .wrap{padding-top:36px}
+    h1{font-size:34px}
+    .lede{font-size:18px}
+    .sub{font-size:15.5px}
+    .btn{width:100%; min-width:0; font-size:17px; padding:15px 20px}
+    section{padding:56px 0}
+    h2{font-size:26px}
+    .features,.screen-grid,.req-grid,.steps{grid-template-columns:1fr}
+    .hero-shot{margin-bottom:-24px; border-radius:12px}
+    .topbar .wrap{height:58px; gap:12px}
+    .brand b{font-size:18px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="mark">ع</span><b>عدّاد</b></a>
+    <nav class="nav">
+      <a href="#features">المميزات</a>
+      <a href="#screens">الشاشات</a>
+      <a href="#how">طريقة التشغيل</a>
+      <a href="#download">التنزيل</a>
+    </nav>
+    <span class="ver">الإصدار 1.6.3</span>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= hero ================= -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <span class="eyebrow">نقطة بيع للمحلات الصغيرة</span>
+          <h1>عدّاد</h1>
+          <p class="lede">كاشير وحسابات لمحلك، شغّال من غير إنترنت.</p>
+          <p class="sub">بيع بالباركود، مخزون بيتخصم لوحده، مشتريات وموردين، وفاتورة مطبوعة — كله على جهاز المحل، من غير اشتراك شهري.</p>
+          <div class="cta-row">
+            <button type="button" class="btn" id="hero-cta" aria-disabled="true">التنزيل هيفتح قريب</button>
+          </div>
+        </div>
+        <div class="hero-shot">
+          <img src="till.png" width="1366" height="625"
+               alt="شاشة البيع في عدّاد: فاتورة فيها ٣ أصناف والإجمالي ٣٠ جنيها، وجنبها شبكة الأصناف بالأقسام والأسعار، والشريط العلوي بيقول إن الوردية مفتوحة.">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= features ================= -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">اللي بيعمله</p>
+        <h2>كل حاجة محتاجها في يوم شغل عادي</h2>
+        <p>البرنامج معمول لكاشير واحد على جهاز واحد. مفيش حساب على النت، ومفيش اشتراك، وبيانات المحل بتفضل على الجهاز.</p>
+      </div>
+      <div class="features">
+
+        <article class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h2v10H3zM8 7h13v10H8z"/><path d="M11 10h2M15 10h2M11 14h6"/></svg></div>
+          <h3>بيع بالباركود أو باللمس</h3>
+          <p>دوس على الصنف أو اقرأ الباركود من أي مكان في الشاشة، والصنف بيتضاف للفاتورة على طول.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16v13H4z"/><path d="M4 11h16M9 7V4h6v3"/></svg></div>
+          <h3>مخزون بيتخصم لوحده</h3>
+          <p>كل بيعة بتنقص المخزون في نفس اللحظة، وتشوف الكمية الباقية لكل صنف قدامك.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg></div>
+          <h3>مشتريات وموردين</h3>
+          <p>تسجّل فاتورة الشراء من المورد، والمخزون بيتحدّث، ورصيد كل مورد بيتحسب لوحده.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+          <h3>فاتورة مطبوعة ٨٠ مم</h3>
+          <p>فاتورة بعرض ٨٠ مم على الطابعة الحرارية: اسم المحل، رقم الفاتورة، الأصناف، والإجمالي.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V5M4 19h16"/><path d="M8 15v-4M12 15V8M16 15v-6"/></svg></div>
+          <h3>تقرير يومي</h3>
+          <p>تقرير اليوم بيتطبع PDF فيه المبيعات وحركة اليوم، تقدر تحفظه أو تطبعه.</p>
+        </article>
+
+        <article class="card">
+          <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12"/><path d="M8 11l4 4 4-4"/><path d="M4 17v3h16v-3"/></svg></div>
+          <h3>نسخة احتياطية</h3>
+          <p>تعمل نسخة من بيانات المحل وتسترجعها لما تحتاج، وكل حاجة محفوظة على جهازك.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= screens ================= -->
+  <section class="screens" id="screens">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">من جوه البرنامج</p>
+        <h2>شوف الشاشات قبل ما تنزّل</h2>
+        <p>دي صور حقيقية من البرنامج نفسه، مش رسومات.</p>
+      </div>
+      <div class="screen-grid">
+
+        <figure>
+          <div class="frame">
+            <img src="items.png" width="1321" height="870"
+                 alt="شاشة الأصناف: جدول فيه اسم الصنف والقسم والسعر والوحدة والمخزون والحالة، وزرار تعديل وإيقاف لكل صنف.">
+          </div>
+          <figcaption><b>الأصناف</b>كل صنف بسعره ووحدته ومخزونه، وتقدر توقف صنف من غير ما تمسحه.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="frame">
+            <img src="purchases.png" width="1321" height="870"
+                 alt="شاشة المشتريات والموردين: جدول الموردين وأرصدتهم، وخانة إضافة مورد جديد، وفاتورة مشتريات فيها بند وتاريخ وإجمالي.">
+          </div>
+          <figcaption><b>المشتريات والموردين</b>فاتورة الشراء بتتسجل على المورد، والمخزون والرصيد بيتحدّثوا معاها.</figcaption>
+        </figure>
+
+        <figure>
+          <div class="frame">
+            <img src="receipt.png" width="576" height="984"
+                 alt="فاتورة مطبوعة بعرض ٨٠ مم فيها اسم المحل والعنوان والتليفون ورقم الفاتورة والتاريخ والكاشير والأصناف والإجمالي والخصم والصافي والباقي.">
+          </div>
+          <figcaption><b>الفاتورة المطبوعة</b>ورقة ٨٠ مم فيها كل حاجة: رقم الفاتورة، الكاشير، الأصناف، والصافي.</figcaption>
+        </figure>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= how it works ================= -->
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">طريقة التشغيل</p>
+        <h2>أربع خطوات وتبدأ تبيع</h2>
+        <p>مفيش تسجيل، مفيش حساب، ومفيش حاجة بتتحمّل من النت وقت الشغل.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="num">١</div><h3>نزّل النسخة</h3><p>نزّل ملف البرنامج وفك ضغطه في فولدر على جهاز المحل.</p></div>
+        <div class="step"><div class="num">٢</div><h3>شغّله</h3><p>دوس على <b>1-START-HERE.bat</b>، والبرنامج بيفتح في المتصفح على الجهاز نفسه.</p></div>
+        <div class="step"><div class="num">٣</div><h3>ظبّط المحل</h3><p>اسم المحل، الأصناف والأسعار، وبيانات الفاتورة.</p></div>
+        <div class="step"><div class="num">٤</div><h3>افتح وردية وابدأ</h3><p>افتح الوردية، ابدأ تسجّل بيع، واقفلها آخر اليوم وتشوف الفرق.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= requirements ================= -->
+  <section class="req">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">قبل ما تنزّل</p>
+        <h2>المطلوب علشان يشتغل</h2>
+      </div>
+      <div class="req-grid">
+        <div class="req-item"><span class="dot"></span><div><h3>ويندوز ١٠ أو ١١</h3><p>بيشتغل على أي جهاز ويندوز عادي في المحل.</p></div></div>
+        <div class="req-item"><span class="dot"></span><div><h3>بايثون ٣.٨ أو أحدث</h3><p>النسخة الحالية بتشتغل ببايثون، ومش محتاجة أي مكتبات تتنزّل من النت.</p></div></div>
+        <div class="req-item"><span class="dot"></span><div><h3>طابعة حرارية ٨٠ مم</h3><p>لو عندك طابعة حرارية، الفاتورة بتطبع عليها مباشرة.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= download ================= -->
+  <section class="download" id="download">
+    <div class="wrap">
+      <div class="dl-grid">
+        <div>
+          <p class="kicker" style="color:var(--gold)">التنزيل</p>
+          <h2>نسخة عدّاد</h2>
+          <p>لما التنزيل يفتح، هتلاقي هنا آخر نسخة جاهزة للتحميل مع تاريخها وحجمها.</p>
+          <p class="dl-meta"><span>الإصدار: <b id="dl-version">1.6.3</b></span><span>التاريخ: <b id="dl-date">١٨ ديسمبر ٢٠٢٦</b></span></p>
+        </div>
+        <div class="dl-panel">
+          <div class="state">حالة التنزيل</div>
+          <button type="button" class="btn" id="dl-cta" aria-disabled="true">التنزيل هيفتح قريب</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>عدّاد</b> — نقطة بيع أوفلاين للمحلات الصغيرة</div>
+    <div>الإصدار <span id="ft-version">1.6.3</span></div>
+  </div>
+</footer>
+
+<script>
+/* حالة التنزيل: مصدرها الوحيد هو latest.json.
+   لما يبقى فيه download_url، الزرار بيتحوّل لينك تنزيل في نفس مكانه،
+   ولو الملف مش موجود أو فيه خطأ، الزرار بيفضل مقفول زي ما هو. */
+(function () {
+  var btns = [document.getElementById('hero-cta'), document.getElementById('dl-cta')];
+  function open(url, version) {
+    btns.forEach(function (b) {
+      if (!b) return;
+      b.textContent = 'نزّل النسخة ' + version;
+      b.removeAttribute('aria-disabled');
+      b.setAttribute('role', 'link');
+      b.addEventListener('click', function () { window.location.href = url; });
+      b.style.cursor = 'pointer';
+    });
+  }
+  fetch('latest.json', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d) return;
+      if (d.version) {
+        ['dl-version', 'ft-version'].forEach(function (id) {
+          var el = document.getElementById(id); if (el) el.textContent = d.version;
+        });
+      }
+      if (d.download_url && d.download_available !== false) open(d.download_url, d.version);
+    })
+    .catch(function () { /* الزرار بيفضل مقفول */ });
+})();
+</script>
+</body>
+</html>
