@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>عدّاد — كاشير وحسابات للمحلات الصغيرة، من غير إنترنت</title>
 <meta name="description" content="عدّاد برنامج كاشير وحسابات بيشتغل على جهاز ويندوز واحد في المحل، من غير إنترنت ولا حساب ولا اشتراك. بيع بالباركود، مخزون، موردين، عملاء آجل، ورديات، وتقرير يومي PDF.">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#0B3426">
 <meta name="color-scheme" content="light">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -52,6 +52,16 @@ a{color:inherit}
 .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .facts li{border:1px solid rgba(226,178,80,.55);color:#F3E7C4;border-radius:99px;padding:2px 14px;font-weight:600;font-size:15px;line-height:1.8}
 .hero-cta{margin-top:28px}
+.dl-label{display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.dl-big{font-size:20px;font-weight:800}
+.dl-small{font-size:13.5px;font-weight:700;opacity:.85}
+.dl-note{margin-top:14px;font-weight:700;font-size:16.5px;max-width:36em}
+.dl-meta{margin-top:4px;font-size:13.5px;opacity:.8;text-align:center}
+.price-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));margin:6px 0 26px}
+.price-grid .card h3{margin:0 0 6px;font-size:19px;color:var(--g9)}
+.price-grid .card p{margin:0;color:var(--mute)}
+.en{display:inline-block;direction:ltr;unicode-bidi:isolate;font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-weight:700;background:var(--cream);border:1px solid #E6DDC3;border-radius:7px;padding:0 7px;font-size:15px}
+.shot figcaption{font-size:14px;color:var(--mute);text-align:center;padding-top:8px}
 
 /* download button */
 .dl{display:inline-flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:420px;min-height:62px;padding:0 30px;border-radius:14px;border:2px solid var(--gold);background:var(--gold);color:var(--g9);font:800 21px/1.2 "Cairo","Segoe UI",Tahoma,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.28)}
@@ -197,8 +207,10 @@ footer strong{color:var(--cream);font-size:18px}
       <div class="hero-cta">
         <a class="dl js-dl" role="link" aria-disabled="true" tabindex="0">
           <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-          <span class="dl-label">التنزيل هيفتح قريب</span>
+          <span class="dl-label"><span class="dl-big">تحميل برنامج عدّاد لويندوز</span><span class="dl-small">للويندوز ١٠ و ١١</span></span>
         </a>
+        <p class="dl-note">التحميل لا يعني شراء البرنامج. التفعيل والدفع بعد ما تتفق معنا</p>
+        <p class="dl-meta" dir="ltr">Adad-POS-1.6.55-Setup.exe &middot; 16.8 MB</p>
       </div>
 
       <figure class="hero-shot shot">
@@ -327,6 +339,49 @@ footer strong{color:var(--cream);font-size:18px}
     </div>
   </section>
 
+  <!-- PRICE -->
+  <section class="sec alt" aria-labelledby="h-price">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-price">السعر: دفعة واحدة، ومفيش اشتراك</h2>
+        <p class="lead">بتدفع مرة واحدة للجهاز، والبرنامج يبقى ملكك. مفيش اشتراك شهري ولا تجديد.</p>
+      </div>
+      <div class="price-grid">
+        <div class="card"><h3>٤٥٠٠ ج.م</h3><p>جهاز واحد، دفعة واحدة.</p></div>
+        <div class="card"><h3>٢٥٠٠ ج.م</h3><p>جهاز تاني في نفس المحل، أو جهاز بديل لعميل قديم.</p></div>
+        <div class="card"><h3>الفورمات مجانًا</h3><p>لو فرمت الجهاز أو غيّرته، بنطلّعلك مفتاح جديد.</p></div>
+        <div class="card"><h3>تحديثات ١.x مجانًا</h3><p>أي إصدار 1.x بينزل مجانًا. الإصدار 2.0 بيتفق عليه لوحده.</p></div>
+        <div class="card"><h3>دعم واتساب ٦ شهور</h3><p>٦ شهور دعم مجاني على واتساب، وبعدها بالاتفاق.</p></div>
+      </div>
+      <h3>الدفع</h3>
+      <p>مفيش دفع على الموقع. الدفع بيتفق عليه في المحادثة وقت التفعيل، ورسالة التفعيل بتيجي من جوه البرنامج نفسه.</p>
+      <h3>الاسترجاع</h3>
+      <p>استرجاع كامل خلال ٧ أيام لو البرنامج مشتغلش عندك ومعرفناش نحلّها، بصورة أو تسجيل للشاشة كدليل.</p>
+    </div>
+  </section>
+
+  <!-- THE WARNING A CUSTOMER MEETS -->
+  <section class="sec" aria-labelledby="h-warn">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="h-warn">لما تفتح المُثبِّت، ويندوز هيحذّرك. ده طبيعي.</h2>
+        <p class="lead">عدّاد لسه مش موقّع بشهادة من مايكروسوفت، وويندوز بيحذّر من أي برنامج جديد مش موقّع لحد ما ناس كتير تنزّله. التحذير مش معناه إن الملف فيه فيروس.</p>
+      </div>
+      <h3>١) المتصفح بيحذّرك من التحميل</h3>
+      <p>كروم بيقول إن الملف مش معروف. اضغط على السهم اللي جنب اسم الملف، واختار <bdi class="en" dir="ltr">Keep</bdi> (احتفظ).</p>
+      <figure>
+        <div class="shot">
+          <img src="warning-chrome.png" width="1024" height="240" loading="lazy"
+               alt="أعلى نافذة كروم بعد تنزيل مُثبِّت عدّاد: شريط العنوان فيه اسم الملف Adad-POS-1.6.55-Setup.exe، ولوحة التنزيلات بتقول إن الملف مش متحمّل كتير وإنك لازم تتأكد إنك بتثق فيه قبل ما تفتحه.">
+        </div>
+        <figcaption>تحذير كروم كما ظهر فعلًا عند تنزيل المُثبِّت — مقصوص على أعلى نافذة المتصفح.</figcaption>
+      </figure>
+      <h3>٢) أول ما تفتح الملف، هتلاقي شاشة زرقاء</h3>
+      <p>مكتوب فيها <bdi class="en" dir="ltr">Windows protected your PC</bdi>. اضغط <bdi class="en" dir="ltr">More info</bdi> (مزيد من المعلومات)، وبعدها هتلاقي زر <bdi class="en" dir="ltr">Run anyway</bdi> (تشغيل على أي حال). اضغط عليه والتركيب بيكمّل عادي.</p>
+      <p><strong>ما تقفلش Defender ولا أي حماية عندك.</strong> الخطوتين دول كفاية، وهما اللي بتعملهم أي مرة تفتح برنامج جديد مش موقّع.</p>
+    </div>
+  </section>
+
   <!-- FAQ -->
   <section class="sec" aria-labelledby="h-faq">
     <div class="wrap">
@@ -363,7 +418,7 @@ footer strong{color:var(--cream);font-size:18px}
       <h2 id="h-cta">عدّاد على جهازك، وبياناتك في محلك</h2>
       <a class="dl js-dl" role="link" aria-disabled="true" tabindex="0">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>
-        <span class="dl-label">التنزيل هيفتح قريب</span>
+        <span class="dl-label"><span class="dl-big">تحميل برنامج عدّاد لويندوز</span><span class="dl-small">للويندوز ١٠ و ١١</span></span>
       </a>
     </div>
   </section>

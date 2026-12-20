@@ -4,7 +4,7 @@
   var ACCESS_KEY = "0f9b072f-f35d-426e-a6ac-e9106aef31c7";
 
   /* 1) زرار التنزيل: مقفول لحد ما يبقى فيه ملف. لما يبقى فيه، بنحط اللينك وبس. */
-  var DOWNLOAD_URL = "";
+  var DOWNLOAD_URL = "Adad-POS-1.6.55-Setup.exe";
   Array.prototype.forEach.call(document.querySelectorAll(".js-dl"), function (a) {
     if (DOWNLOAD_URL) {
       a.setAttribute("href", DOWNLOAD_URL);
