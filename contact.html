@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#0B3426">
+<title>تواصل معانا — عدّاد</title>
+<meta name="description" content="كلّمنا على واتساب أو ابعت رسالة من صندوق الرسائل في موقع عدّاد.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">عدّاد <span>ADAD POS</span></a>
+    <nav class="nav" aria-label="أقسام الموقع">
+      <a href="index.html">الرئيسية</a>
+      <a href="pricing.html">السعر والتفعيل</a>
+      <a href="download.html">التنزيل</a>
+      <a href="faq.html">الأسئلة</a>
+      <a href="contact.html" aria-current="page">تواصل</a>
+    </nav>
+    <div class="bar-actions">
+      <span class="price-chip">4,500 ج.م مرة واحدة</span>
+      <a class="btn btn-gold" href="download.html">نزّل النسخة</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="sec" style="padding-top:44px">
+  <div class="wrap">
+    <div class="rule"></div>
+    <h2>تواصل معانا</h2>
+    <p class="lead">واتساب أسرع طريقة. ولو تحب تكتب رسالة، الصندوق تحت.</p>
+  </div>
+</section>
+
+<section class="sec alt" id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <div class="rule"></div>
+      <h2>عندك سؤال أو مشكلة أو اقتراح؟</h2>
+      <p class="lead">اكتب لنا هنا وهنقرا رسالتك. لو حبيت نرد عليك سيب بريدك الإلكتروني.</p>
+      <div class="contact-lines">
+        <a href="https://wa.me/201554995455?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B9%D8%AF%D9%91%D8%A7%D8%AF." target="_blank" rel="noopener"><b>واتساب</b><small>دعم وأسئلة</small></a>
+        <a href="tel:+201554995455"><b>0155 499 5455</b><small>اتصال أو رسالة</small></a>
+      </div>
+    </div>
+    <div class="form-card">
+      <form id="contact-form" method="post" action="https://api.web3forms.com/submit">
+        <div class="field">
+          <label for="f-name">الاسم <span class="opt">(مطلوب)</span></label>
+          <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="f-email">البريد الإلكتروني <span class="opt">(اختياري)</span></label>
+          <input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" maxlength="120">
+        </div>
+        <fieldset class="types">
+          <legend>نوع الرسالة <span class="opt">(مطلوب)</span></legend>
+          <div class="seg">
+            <input type="radio" name="type" id="t-complaint" value="complaint" required><label for="t-complaint">شكوى</label>
+            <input type="radio" name="type" id="t-suggestion" value="suggestion"><label for="t-suggestion">اقتراح</label>
+            <input type="radio" name="type" id="t-problem" value="problem"><label for="t-problem">مشكلة</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="f-msg">رسالتك <span class="opt">(مطلوب)</span></label>
+          <textarea id="f-msg" name="message" rows="5" required maxlength="2000" autocomplete="off"></textarea>
+        </div>
+        <div class="hp" aria-hidden="true">
+          <label for="f-site">اترك هذا الحقل فارغاً</label>
+          <input id="f-site" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="send" type="submit">إرسال الرسالة</button>
+        <div id="form-status" class="status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <strong>عدّاد</strong>
+        <p>برنامج كاشير وحسابات للمحلات الصغيرة، على جهاز ويندوز واحد في المحل، من غير إنترنت.</p>
+      </div>
+      <div>
+        <strong style="font-size:16px">الصفحات</strong>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="pricing.html">السعر والتفعيل</a></li>
+          <li><a href="download.html">التنزيل</a></li>
+          <li><a href="faq.html">الأسئلة</a></li>
+          <li><a href="contact.html">تواصل</a></li>
+          <li><a href="legal.html">الشروط والخصوصية</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:16px">الدعم</strong>
+        <ul>
+          <li><a href="https://wa.me/201554995455?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B9%D8%AF%D9%91%D8%A7%D8%AF." target="_blank" rel="noopener">واتساب (دعم وأسئلة)</a></li>
+          <li><a href="tel:+201554995455"><span dir="ltr">0155 499 5455</span></a></li>
+          <li><a href="contact.html">صندوق الرسائل</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="fine">صور الشاشات من البرنامج الفعلي ببيانات تجريبية. © 2026 عدّاد.</p>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201554995455?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC%20%D8%B9%D8%AF%D9%91%D8%A7%D8%AF." target="_blank" rel="noopener" aria-label="كلّمنا على واتساب — دعم وأسئلة"><svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.8 14.02c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.02.24-3.45-.72-2.93-1.16-4.77-4.2-4.91-4.4-.15-.2-1.17-1.56-1.17-2.98 0-1.41.73-2.1 1-2.39.26-.29.58-.36.78-.36.2 0 .39 0 .56.01.19.01.44-.07.68.52.24.58.83 2.02.9 2.17.07.15.12.32.02.51-.1.2-.2.32-.39.54-.19.22-.29.36-.42.58-.14.22-.29.46-.13.73.17.27.75 1.23 1.61 1.99 1.11.99 2.05 1.3 2.34 1.45.29.15.46.12.63-.07.17-.19.73-.85.93-1.14.2-.29.39-.24.66-.14.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.13.07.75-.17 1.44z"/></svg></a>
+
+<div class="mobile-bar">
+  <span class="p">4,500 ج.م مرة واحدة</span>
+  <a class="btn btn-gold" href="download.html">نزّل النسخة</a>
+</div>
+
+<script src="assets/app.js" defer></script>
+</body>
+</html>

@@ -1,52 +1,61 @@
-/* عدّاد — سلوك الصفحة: زرار التنزيل + صندوق التواصل + رقم الإصدار */
+/* عدّاد — بيانات النسخة: بتتقرا من latest.json اللي جنب الصفحة */
+(function () {
+  var holder = document.querySelector("[data-build]");
+  var links = document.querySelectorAll("[data-download]");
+  var shaEls = document.querySelectorAll("[data-sha]");
+  var stale = document.querySelector("[data-stale]");
+  if (!holder) return;
+  var build = holder.getAttribute("data-build") || "";
+  // The file is on this site, so the button works even before the manifest is
+  // re-signed for this version. When latest.json carries this version and a url,
+  // that url wins - it is the same file either way.
+  var FALLBACK = { version: "1.6.55", file: "Adad-POS-1.6.55-Setup.exe", sha256: "80e644e0b062b4d845467cdb2c826b96021ade0e413c7991878c11d86814b06d" };
+
+  fetch("latest.json", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (m) {
+      if (!m || !m.version) return;
+      var same = m.version === build;
+      if (!same && stale) {
+        stale.textContent = "\u0645\u0627\u0646\u064a\u0641\u0633\u062a \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0644\u0633\u0647 \u0639\u0644\u0649 " + m.version + "\u060c \u0648\u0627\u0644\u0646\u0633\u062e\u0629 \u0627\u0644\u0644\u064a \u0647\u062a\u062a\u0646\u0632\u0651\u0644 \u0647\u064a " + build + ". \u0627\u0644\u0645\u0627\u0646\u064a\u0641\u0633\u062a \u0628\u064a\u062a\u062d\u062f\u0651\u062b \u0645\u0639 \u0627\u0644\u0646\u0634\u0631.";
+        stale.hidden = false;
+      }
+      if (same && m.sha256) {
+        shaEls.forEach(function (el) { el.textContent = m.sha256; });
+      }
+      if (same && m.url) {
+        links.forEach(function (a) {
+          a.setAttribute("href", m.url);
+          a.removeAttribute("aria-disabled");
+        });
+      } else {
+        shaEls.forEach(function (el) { el.textContent = FALLBACK.sha256; });
+        links.forEach(function (a) {
+          a.setAttribute("href", FALLBACK.file);
+          a.setAttribute("download", "");
+          a.removeAttribute("aria-disabled");
+        });
+      }
+    })
+    .catch(function () {
+      shaEls.forEach(function (el) { el.textContent = FALLBACK.sha256; });
+      links.forEach(function (a) {
+        a.setAttribute("href", FALLBACK.file);
+        a.setAttribute("download", "");
+        a.removeAttribute("aria-disabled");
+      });
+    });
+})();
+
+/* عدّاد — سلوك الموقع: صندوق الرسائل */
 (function () {
   var LABELS = { complaint: "شكوى", suggestion: "اقتراح", problem: "مشكلة" };
   var ACCESS_KEY = "0f9b072f-f35d-426e-a6ac-e9106aef31c7";
 
-  /* 1) زرار التنزيل: مقفول لحد ما يبقى فيه ملف. لما يبقى فيه، بنحط اللينك وبس. */
-  var DOWNLOAD_URL = "Adad-POS-1.6.55-Setup.exe";
-  Array.prototype.forEach.call(document.querySelectorAll(".js-dl"), function (a) {
-    if (DOWNLOAD_URL) {
-      a.setAttribute("href", DOWNLOAD_URL);
-      a.setAttribute("download", "");
-      a.removeAttribute("aria-disabled");
-      a.removeAttribute("role");
-      a.removeAttribute("tabindex");
-    } else {
-      a.addEventListener("click", function (e) { e.preventDefault(); });
-      a.addEventListener("keydown", function (e) {
-        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); }
-      });
-    }
-  });
-
-  /* 2) رقم الإصدار من latest.json */
-  fetch("latest.json", { cache: "no-store" })
-    .then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (d) {
-      if (!d || !d.version) return;
-      Array.prototype.forEach.call(document.querySelectorAll("[data-version]"), function (el) {
-        el.textContent = d.version;
-      });
-    })
-    .catch(function () {});
-
-  /* 3) صندوق التواصل */
   var form = document.getElementById("contact-form");
   if (!form) return;
 
-  var status = document.getElementById("form-status");
-  var btn = form.querySelector(".send");
-  var btnText = btn ? btn.textContent : "";
   var loadedAt = Date.now();
-
-  function show(kind, text) {
-    if (!status) return;
-    status.className = "status " + kind;
-    status.textContent = (kind === "ok" ? "✓ " : "✕ ") + text;
-    status.hidden = false;
-    try { status.focus(); } catch (e) {}
-  }
 
   document.addEventListener("submit", function (e) {
     if (!e.target || e.target.id !== "contact-form") return;
