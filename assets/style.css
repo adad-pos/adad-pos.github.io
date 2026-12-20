@@ -297,7 +297,10 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background
 
 .note{text-align:right}
 
-.steps code,.dl-sha code{white-space:nowrap}
+.dl-sha code{white-space:normal}
+@media (min-width:760px){
+  .steps code,.dl-sha code{white-space:nowrap}
+}
 
 .dl-stale{margin-top:10px;color:#8A6A1F;font-size:13.5px;font-weight:700;line-height:1.8}
 
