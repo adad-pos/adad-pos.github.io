@@ -121,7 +121,7 @@ a{color:inherit}
   position:relative;background:#fff;border-radius:10px;padding:14px;max-width:360px;margin-inline:auto;
   box-shadow:0 20px 44px rgba(11,52,38,.22);border:1px solid var(--line);
 }
-.paper img{width:100%;border-radius:4px}
+.paper img{display:block;width:100%;height:auto;border-radius:4px}
 .paper.shot{max-width:none}
 .badge{
   position:absolute;top:-12px;inset-inline-start:-10px;background:var(--gold);color:var(--g9);
