@@ -309,13 +309,15 @@ code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;background
 .hero-shot{margin:0;background:#fff;border-radius:18px;overflow:hidden;border:1px solid rgba(226,178,80,.4);box-shadow:0 26px 60px rgba(0,0,0,.38)}
 .hero-shot img{display:block;width:100%;height:auto}
 
-/* ===== فيديو جولة البرنامج ===== */
-.demo{margin:0 0 34px}
-.demo-frame{position:relative;aspect-ratio:16/9;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
-.demo-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#fff}
-.demo-play{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer;-webkit-appearance:none;appearance:none}
-.demo-play span{position:absolute;inset-inline-start:12px;bottom:12px;display:inline-flex;align-items:center;gap:7px;background:rgba(11,52,38,.9);color:#F3E7C4;font:700 13px/1.6 "Cairo","Segoe UI",Tahoma,sans-serif;padding:4px 13px;border-radius:99px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.demo-play span::before{content:"";width:0;height:0;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #F3E7C4;flex:none}
-.demo-frame.playing .demo-play{display:none}
-@media (min-width:760px){.demo{margin-bottom:44px}}
-@media (max-width:759px){.demo-play span{inset-inline-start:9px;bottom:9px;font-size:11.5px;padding:3px 10px;gap:6px}.demo-play span::before{border-width:4px 0 4px 7px}}
+/* ===== فيديو جولة البرنامج: شريط من عرض الصفحة، جزء من القسم مش بلوك لوحده ===== */
+#features .sec-head{margin-bottom:18px}
+#features .lead{margin-top:26px}
+.demo{margin:0;background:#0B3426}
+.demo-frame{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0B3426;cursor:pointer}
+.demo-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0B3426}
+.demo-frame video::-webkit-media-controls,
+.demo-frame video::-webkit-media-controls-start-playback-button,
+.demo-frame video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none}
+/* لو المتصفح رفض التشغيل التلقائي (زي وضع توفير الطاقة في الآيفون) يبان تلميح صغير، والفيديو نفسه هو اللي بيتضغط */
+.demo-frame.needs-tap::after{content:"اضغط للتشغيل";position:absolute;inset-inline-start:14px;bottom:14px;background:rgba(11,52,38,.86);color:#F3E7C4;font:700 13px/1.7 "Cairo","Segoe UI",Tahoma,sans-serif;padding:3px 12px;border-radius:99px;pointer-events:none}
+@media (min-width:1600px){.demo{max-width:1600px;margin-inline:auto}}

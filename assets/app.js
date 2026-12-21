@@ -127,38 +127,43 @@
   }, true);
 })();
 
-/* عدّاد — فيديو جولة البرنامج: تشغيل تلقائي على الديسكتوب، وضغطة على الموبايل */
+/* عدّاد — فيديو جولة البرنامج: بيشتغل لوحده أول ما القسم يبان، وبيقف لما يخرج من الشاشة */
 (function () {
   var v = document.getElementById("demo");
   if (!v) return;
   var frame = v.parentNode;
-  var play = frame.querySelector(".demo-play");
-  var wide = window.matchMedia("(min-width: 760px)");
-  var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var started = false;
 
-  function started() { frame.classList.add("playing"); }
-  function idle() { frame.classList.remove("playing"); }
-
-  function begin() {
-    if (v.preload !== "auto") v.preload = "auto";
+  function play() {
     var p = v.play();
-    if (p && p.catch) p.catch(function () { idle(); });
+    if (p && p.catch) {
+      p.catch(function () {
+        // المتصفح رفض التشغيل التلقائي: نسيب الصورة والتلميح، والضغطة بتشغّل
+        if (!started) frame.classList.add("needs-tap");
+      });
+    }
   }
 
-  v.addEventListener("playing", started);
-  v.addEventListener("pause", idle);
-  v.addEventListener("error", idle);
+  v.addEventListener("playing", function () {
+    started = true;
+    frame.classList.remove("needs-tap");
+    frame.classList.add("playing");
+  });
+  v.addEventListener("pause", function () { frame.classList.remove("playing"); });
+  v.addEventListener("error", function () { frame.classList.remove("playing"); });
 
-  if (play) play.addEventListener("click", function (e) { e.preventDefault(); begin(); });
+  // الضغط على الفيديو نفسه: تشغيل لو واقف، وإيقاف لو شغال
+  frame.addEventListener("click", function () {
+    if (v.paused) play(); else v.pause();
+  });
 
-  // على الموبايل الفيديو مش بيتحمّل غير لما حد يضغط. على الديسكتوب بيبدأ لوحده
-  // أول ما القسم يبان، إلا لو الجهاز طالب تقليل الحركة.
-  if (!wide.matches || calm.matches) return;
-  if (!("IntersectionObserver" in window)) { begin(); return; }
+  if (!("IntersectionObserver" in window)) { play(); return; }
   var io = new IntersectionObserver(function (entries) {
     for (var i = 0; i < entries.length; i++) {
-      if (entries[i].isIntersecting) { begin(); io.disconnect(); return; }
+      var e = entries[i];
+      if (e.isIntersecting && e.intersectionRatio >= 0.3) play();
+      else if (!e.isIntersecting && !v.paused) v.pause();
     }
-  }, { threshold: 0.35 });
+  }, { threshold: [0, 0.3] });
   io.observe(frame);
 })();
