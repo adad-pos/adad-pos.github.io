@@ -122,6 +122,7 @@ a{color:inherit}
   box-shadow:0 20px 44px rgba(11,52,38,.22);border:1px solid var(--line);
 }
 .paper img{width:100%;border-radius:4px}
+.paper.shot{max-width:none}
 .badge{
   position:absolute;top:-12px;inset-inline-start:-10px;background:var(--gold);color:var(--g9);
   font-weight:800;font-size:13.5px;padding:4px 12px;border-radius:99px;box-shadow:0 6px 14px rgba(11,52,38,.25);
@@ -230,7 +231,7 @@ footer ul{display:grid;gap:6px}
   .hero-grid{grid-template-columns:1fr 1.12fr;gap:44px}
   .job{grid-template-columns:1fr 1fr;gap:44px}
   .job:nth-child(even) figure{order:2}
-  .invoice-demo{grid-template-columns:.9fr 1.1fr;gap:56px}
+  .invoice-demo{grid-template-columns:1.1fr .9fr;gap:56px}
   .contact-grid{grid-template-columns:.9fr 1.1fr;gap:52px;align-items:start}
   .jobs{gap:64px}
   footer .cols{grid-template-columns:1.4fr 1fr 1fr}
