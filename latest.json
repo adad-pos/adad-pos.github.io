@@ -1,7 +1,7 @@
 {
-  "version": "1.6.59",
-  "url": "https://adad-pos.github.io/Adad-POS-1.6.59-Setup.exe",
-  "sha256": "a4ac58f4bd62c9c1b91eaa4a92e01a0898aa17eac8c3f1970fee7fad5fbf7b75",
+  "version": "1.6.65",
+  "url": "https://adad-pos.github.io/Adad-POS-1.6.65-Setup.exe",
+  "sha256": "eb16237de620b50a76a81896038e416e39478e96bd1216c98b48b7ff98814ad3",
   "support": "+201554995455",
-  "signature": "0e9151c82d4187dd46a4e152fa19d4d817d6efba8787b03f5ee9b02e162552f8738a508b4d5b87fc872c93decb72ad0feb16009b754ac74413e65f49f44c4d00"
+  "signature": "6ec0dee2229e3897a1a2b574fb14bc5b73686f7f0b76f40420255eb058bb953a0eb015a0e3c5daf830e26d467ee7c8121bbb491f1091acc045a9420242f15109"
 }

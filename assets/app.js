@@ -9,7 +9,7 @@
   // The file is on this site, so the button works even before the manifest is
   // re-signed for this version. When latest.json carries this version and a url,
   // that url wins - it is the same file either way.
-  var FALLBACK = { version: "1.6.59", file: "Adad-POS-1.6.59-Setup.exe", sha256: "a4ac58f4bd62c9c1b91eaa4a92e01a0898aa17eac8c3f1970fee7fad5fbf7b75" };
+  var FALLBACK = { version: "1.6.65", file: "Adad-POS-1.6.65-Setup.exe", sha256: "eb16237de620b50a76a81896038e416e39478e96bd1216c98b48b7ff98814ad3" };
 
   fetch("latest.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : null; })
